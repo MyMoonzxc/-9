@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <string.h>
+#include<locale.h>
+
+int main() 
+{
+    setlocale(LC_CTYPE, "RUS");
+    char n[1000], c;
+    
+    while(1) {
+        printf("Введите число: ");
+        scanf("%s", n);
+        int len = strlen(n);
+        
+        int cnt3 = 0, cntLast = 0, cntEven = 0, cnt5 = 0;
+        int sumOdd = 0, sum7 = 0, sumEvenExLast = 0;
+        long long prod = 1;
+        int sum1 = 0, sum2 = 0, sumEvenPos = 0, sumOddPos = 0;
+        
+        for(int i = 0; i < len; i++) {
+            int d = n[i] - '0';
+            
+            if(d == 3) cnt3++;
+            if(n[i] == n[len-1]) cntLast++;
+            if(d % 2 == 0) {
+                cntEven++;
+                if(i < len-1) sumEvenExLast += d;
+            }
+            if(d > 5) cnt5++;
+            if(d % 2 == 1) sumOdd += d;
+            if(d >= 7) sum7 += d;
+            if(d != 0) prod *= d;
+            
+          
+            if(i < len/2) sum1 += d;
+            else if(i >= (len+1)/2) sum2 += d;
+            
+           
+            if((len-i) % 2 == 0) sumEvenPos += d;
+            else sumOddPos += d;
+        }
+        
+        printf("\n1) Цифр 3: %d\n", cnt3);
+        printf("2) Повторений последней: %d\n", cntLast);
+        printf("3) Четных: %d\n", cntEven);
+        printf("4) Больших 5: %d\n", cnt5);
+        printf("5) Сумма нечетных: %d\n", sumOdd);
+        printf("6) Сумма >=7: %d\n", sum7);
+        printf("7) Произведение: %lld\n", prod);
+        
+        if(len >= 2) 
+            printf("8) 2-я * предпосл: %d\n", (n[1]-'0')*(n[len-2]-'0'));
+        
+        printf("9) Сумма четных без последней: %d\n", sumEvenExLast);
+        
+        printf("10) Одинаковые рядом: ");
+        for(int i = 0; i < len-1; i++)
+            if(n[i] == n[i+1]) printf("%c%c ", n[i], n[i+1]);
+        printf("\n");
+        
+        printf("11) Суммы половин: %s\n", sum1 == sum2 ? "равны" : "не равны");
+        printf("12) Произведение сумм разрядов: %d\n", sumEvenPos * sumOddPos);
+        
+        printf("\nПродолжить? (y/n): ");
+        scanf(" %c", &c);
+        if(c == 'n') break;
+    }
+    return 0;
+}
